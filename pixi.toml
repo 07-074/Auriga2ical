@@ -1,0 +1,11 @@
+[workspace]
+authors = ["Etienne-bdt <etienne.bardet@gmail.com>"]
+channels = ['conda-forge']
+name = "Auriga2Ical"
+platforms = ['linux-64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+icalendar = ">=7.3.3,<8"
