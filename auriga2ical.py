@@ -37,7 +37,8 @@ def parse_event(row):
     event.add('dtstamp', datetime.now())
     event.add('dtstart', datetime.strptime(row['Début'], '%d/%m/%Y - %H:%M'))
     event.add('dtend', datetime.strptime(row['Fin'], '%d/%m/%Y - %H:%M'))
-    event.add('summary', "\n".join([f"Type: {row['Type d\'activité']}", f"Matière: {row['UPs']}", f"Intervenants: {row['Intervenants']}", f"Groupes: {row['Groupes']}", f"Salles: {row['Salles']}", f"Description: {row['Description']}", f"Statut d'intervention: {row['Statut d\'intervention']}"]))
+    event.add('summary', f"{row['Type d\'activité']} - {row['UPs']} - {row['Groupes']}")
+    event.add('description', "\n".join([f"Type: {row['Type d\'activité']}", f"Matière: {row['UPs']}", f"Intervenants: {row['Intervenants']}", f"Groupes: {row['Groupes']}", f"Salles: {row['Salles']}", f"Description: {row['Description']}", f"Statut d'intervention: {row['Statut d\'intervention']}"]))
     return event
 
 def make_calendar(courses):
